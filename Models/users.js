@@ -1,0 +1,20 @@
+import mongoose from "mongoose";
+
+const userSchema = new mongoose.Schema(
+    {  
+        firstName:{type:String, required:true},
+        lastName:{type:String, required:true},
+        email:{type:String, required:true, unique:true},
+        age:{type:Number},
+        phoneNumber:{type:String},
+        address:{ // Documented property
+            street:{type:String},
+            city:{type:String},
+            state:{type:String},
+            zipCode:{type:String},
+        },
+        isActive:{type:Boolean, default:true},
+        registrationDate:{type:Date, default:Date.now},
+    }
+)
+export const Users = mongoose.model('users', userSchema);
